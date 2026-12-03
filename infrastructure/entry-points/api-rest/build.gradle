@@ -1,0 +1,8 @@
+// Punto de entrada REST: expone los casos de uso por HTTP.
+dependencies {
+    implementation project(':model')                                       // modelo y excepciones del dominio
+    implementation project(':usecase')                                     // casos de uso que invoca el controlador
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'   // Spring MVC + servidor embebido
+    implementation 'org.springframework.boot:spring-boot-starter-actuator' // /actuator/health
+    implementation 'io.micrometer:micrometer-registry-prometheus'          // /actuator/prometheus (métricas)
+}

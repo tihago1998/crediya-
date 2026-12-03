@@ -1,0 +1,8 @@
+// Adaptador de persistencia: implementa los gateways del dominio con Spring Data JPA.
+dependencies {
+    implementation project(':model')                                      // modelo y gateways del dominio
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa' // JPA + Hibernate + Hikari
+
+    runtimeOnly 'org.postgresql:postgresql'  // driver JDBC de PostgreSQL (solo en ejecución)
+    testRuntimeOnly 'com.h2database:h2'      // BD en memoria para los tests
+}

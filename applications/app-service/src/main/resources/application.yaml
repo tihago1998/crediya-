@@ -1,14 +1,32 @@
-##Spring Configuration
 server:
-  port: 8080
+  # 8090 por defecto: el 8080 local lo ocupa el listener de Oracle (TNSLSNR). Se puede cambiar con SERVER_PORT.
+  port: ${SERVER_PORT:8090}
 spring:
   application:
-    name: crediya
+    name: "crediya"
   devtools:
     add-properties: false
-  h2:
-    console:
-      enabled: true
-      path: /h2
   profiles:
-    include:
+    include: null
+  # Conexión a PostgreSQL. Cada valor se puede sobreescribir con una variable de entorno
+  # (DB_URL, DB_USERNAME, DB_PASSWORD); los valores por defecto apuntan al docker-compose.yml local.
+  datasource:
+    url: "${DB_URL:jdbc:postgresql://localhost:5433/mydb}"
+    username: "${DB_USERNAME:admin}"
+    password: "${DB_PASSWORD:admin123}"
+    driverClassName: "org.postgresql.Driver"
+  jpa:
+    databasePlatform: "org.hibernate.dialect.PostgreSQLDialect"
+# Actuator: expone solo /actuator/health (con probes liveness/readiness) y /actuator/prometheus.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+# Orígenes permitidos por CORS (separados por coma). Los usa CorsConfig.
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"

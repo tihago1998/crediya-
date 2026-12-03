@@ -1,0 +1,4 @@
+// Casos de uso: lógica de negocio. Solo depende del modelo, sin frameworks.
+dependencies {
+    implementation project(':model')
+}
