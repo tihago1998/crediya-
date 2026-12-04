@@ -1,0 +1,5 @@
+// Casos de uso: lógica de negocio. Solo depende del modelo y de Reactor, sin frameworks.
+dependencies {
+    implementation project(':model')
+    testImplementation 'io.projectreactor:reactor-test' // StepVerifier para probar Mono/Flux
+}
