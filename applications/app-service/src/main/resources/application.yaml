@@ -1,0 +1,40 @@
+server:
+  # 8091: el 8080 lo ocupa Oracle y el 8090 el microservicio de usuarios (crediya).
+  port: ${SERVER_PORT:8091}
+spring:
+  application:
+    name: "solicitudes"
+  devtools:
+    add-properties: false
+  profiles:
+    include: null
+  # Ejecuta schema.sql en cada arranque: crea las tablas y carga estados y tipos de préstamo.
+  # Con R2DBC no existe el ddl-auto de JPA, por eso se usa un script.
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+# Conexión a PostgreSQL (la lee PostgresqlConnectionProperties). Los valores por defecto apuntan
+# al docker-compose.yml de este proyecto; en otros ambientes se sobreescriben con variables de entorno.
+adapters:
+  r2dbc:
+    host: ${DB_HOST:localhost}
+    port: ${DB_PORT:5434}
+    database: ${DB_NAME:solicitudes}
+    schema: ${DB_SCHEMA:public}
+    username: ${DB_USERNAME:admin}
+    password: ${DB_PASSWORD:admin123}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"
+logging:
+  level:
+    co.com.bancolombia: DEBUG

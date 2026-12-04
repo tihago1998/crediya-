@@ -1,0 +1,7 @@
+// Adaptador de salida: persistencia reactiva en PostgreSQL con R2DBC.
+dependencies {
+    implementation project(':model')
+    implementation 'org.springframework.boot:spring-boot-starter-data-r2dbc'
+    implementation 'org.postgresql:r2dbc-postgresql'
+    testImplementation 'io.projectreactor:reactor-test'
+}
